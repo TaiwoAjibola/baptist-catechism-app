@@ -1,0 +1,221 @@
+.sections-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 28px;
+  animation: fadeIn 0.4s ease;
+}
+
+.sections-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 48px;
+}
+
+.sections-header h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.sections-header p {
+  font-size: 19px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 26px;
+}
+
+.section-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(135deg, var(--primary-400) 0%, var(--primary-600) 100%);
+  transition: height 0.3s ease;
+}
+
+.section-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-2xl);
+  border-color: var(--primary-200);
+}
+
+.section-card:hover::before {
+  height: 6px;
+}
+
+.section-number {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  color: white;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.section-card:hover .section-number {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.section-card h3 {
+  color: var(--gray-800);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  min-height: 60px;
+}
+
+.section-progress {
+  margin-bottom: 20px;
+}
+
+.progress-bar-mini {
+  height: 8px;
+  background: var(--gray-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill-mini {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success-400), var(--success-500));
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: var(--gray-500);
+  font-weight: 600;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  color: white;
+  padding: 14px 28px;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: 15px;
+  width: 100%;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+.start-btn::after {
+  content: '→';
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.start-btn:hover::after {
+  transform: translateX(4px);
+}
+
+/* Completed badge */
+.section-completed {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--success-400), var(--success-500));
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-completed::before {
+  content: '✓';
+}
+
+.loading {
+  text-align: center;
+  padding: 80px;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.loading::before {
+  content: '📚';
+  display: block;
+  font-size: 64px;
+  margin-bottom: 20px;
+  animation: heartbeat 1.5s ease infinite;
+}
+
+@media (max-width: 768px) {
+  .sections-container {
+    padding: 24px 16px;
+  }
+
+  .sections-header h1 {
+    font-size: 34px;
+  }
+
+  .sections-header p {
+    font-size: 16px;
+  }
+
+  .sections-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .section-card {
+    padding: 24px;
+  }
+
+  .section-number {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .section-card h3 {
+    font-size: 18px;
+    min-height: auto;
+  }
+}
